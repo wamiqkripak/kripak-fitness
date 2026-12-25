@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KRIPAK Fitness — a simple local-first training journal.">
+<meta name="theme-color" content="#171d17">
+<title>KRIPAK Fitness — Every rep counts.</title>
+<link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#tracker">Skip to tracker</a>
+<header class="top" id="top"><div class="wrap top-inner">
+<a href="#top" class="wordmark" aria-label="KRIPAK Fitness home"><span class="mark"><i></i><i></i><i></i></span><span>KRIPAK<span class="wordmark-sub">FITNESS</span></span></a>
+<nav aria-label="Main navigation"><a href="#tracker">Log</a><a href="#progress">Progress</a><a href="#history">History</a></nav><a class="button button-small" href="#tracker">Start logging <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-text"><p class="kicker"><span class="dot"></span> THE TRAINING JOURNAL <span class="divider"></span> VOL. 01</p><h1>Every rep<br>counts<span>.</span></h1><p class="hero-copy">Leave the guesswork at the door. A focused, private space to log your training and see the work you've put in.</p><div class="hero-actions"><a class="button" href="#tracker">Open training log <span aria-hidden="true">↗</span></a><a class="text-link" href="#progress">See your progress <span aria-hidden="true">↓</span></a></div></div>
+<div class="hero-art" role="img" aria-label="Abstract graphic of ascending weighted bars on a training grid"><div class="art-top"><span>THE WORK / 001</span><span>KRIPAK / CONCEPT</span></div><div class="art-lines" aria-hidden="true"></div><div class="art-number" aria-hidden="true">01<span>—</span>∞</div><div class="barbell" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-bottom"><span>01 / SHOW UP</span><span>02 / LOG IT</span><span>03 / REPEAT</span></div></div>
+</div><div class="wrap"><div class="rule"><span>LOG THE WORK.</span><span>OWN THE PROGRESS.</span><span>KEEP IT YOURS.</span></div></div></section>
+<section class="workspace wrap" id="tracker"><div class="section-head"><div><p class="eyebrow">01 / YOUR TRAINING SPACE</p><h2>Log a session.</h2></div><div class="local-label"><span class="dot"></span> LOCAL DEVICE ONLY</div></div>
+<div class="work-grid">
+<div class="panel log-panel">
+<div class="panel-head"><div><p class="eyebrow">WORKOUT BUILDER</p><h3>Training log</h3></div><span class="tag" id="today-label"></span></div>
+<form id="session-form"><div class="input-grid"><label>Session name<input id="session-name" maxlength="60" required placeholder="e.g. Upper body"></label><label>Date<input id="session-date" type="date" required></label></div>
+<div class="presets" aria-label="Sample exercise groups"><p class="label">Sample workout templates</p><div id="templates" class="chip-list"><button class="chip" type="button" data-template="upper">Upper body</button><button class="chip" type="button" data-template="lower">Lower body</button><button class="chip" type="button" data-template="full">Full body</button></div><p class="micro">Illustrative starter entries, not a training prescription. Edit all values.</p></div>
+<div class="table-head"><span>EXERCISE</span><span>SETS</span><span>REPS</span><span>KG</span><span aria-hidden="true"></span></div>
+<div id="exercise-list"></div><button class="add-btn" id="add-exercise" type="button"><span>+</span> Add exercise</button>
+<div class="log-summary"><span>SESSION VOLUME</span><strong id="live-volume">0 kg</strong></div>
+<button class="button full" type="submit">Save session <span aria-hidden="true">↗</span></button><p class="micro" id="form-status" role="status"></p>
+</form></div>
+<div class="side-panel"><div class="side-top"><span class="eyebrow">THE PRINCIPLE</span><span class="tiny-mark" aria-hidden="true">↗</span></div><span class="statement">Small<br>actions.<br>Real<span>.</span><br>progress.</span><div class="side-foot"><span>NO NOISE.</span><span>NO ACCOUNT.</span><span>JUST THE LOG.</span></div><div class="side-bottom"><p>There is no account, cloud sync or personal profile. Logs stay in this browser on this device.</p><a href="#history" class="text-link">Review saved sessions ↓</a></div></div>
+</div>
+</section>
+<section class="wrap progress-section" id="progress"><div class="section-head"><div><p class="eyebrow">02 / THE NUMBERS</p><h2>Measure the work.</h2></div><p class="section-caption">Computed from the sessions you save.</p></div>
+<div class="metrics" aria-label="Training summary"><article class="metric"><span>SESSIONS</span><strong id="stat-sessions">0</strong><small>All saved sessions</small></article><article class="metric"><span>TOTAL SETS</span><strong id="stat-sets">0</strong><small>All logged sets</small></article><article class="metric accented"><span>TOTAL VOLUME</span><strong id="stat-volume">0<span> kg</span></strong><small>Sets × reps × weight</small></article></div>
+<div class="panel chart"><div class="panel-head"><div><p class="eyebrow">LAST 7 DAYS</p><h3>Volume by day</h3></div><span class="tag">KG</span></div><div id="weekly-chart" class="chart-bars" aria-label="Daily volume in kilograms"></div><p class="micro">A reflection of logged activity, not a target or recommendation.</p></div>
+</section>
+<section class="wrap history-section" id="history"><div class="section-head"><div><p class="eyebrow">03 / YOUR RECORD</p><h2>Session history.</h2></div><div class="history-actions"><button type="button" class="chip" id="export-btn">Export JSON ↗</button></div></div><div class="panel history-panel"><p id="empty-history">No sessions logged yet. Your training journal starts with the first save.</p><div id="history-list"></div></div>
+</section>
+</main>
+<footer class="wrap footer"><a href="#top" class="wordmark"><span class="mark"><i></i><i></i><i></i></span><span>KRIPAK<span class="wordmark-sub">FITNESS</span></span></a><p>Independent portfolio concept. Not medical or personal training advice.<br>Data remains on your device. Clearing browser storage removes records.</p><a class="text-link" href="#top">Back to top ↑</a></footer>
+<template id="exercise-template"><div class="exercise-row"><label class="sr-only">Exercise name</label><input class="exercise-name" type="text" maxlength="60" required placeholder="Exercise name" aria-label="Exercise name"><input class="exercise-sets" type="number" min="1" max="100" step="1" value="1" required aria-label="Sets"><input class="exercise-reps" type="number" min="1" max="500" step="1" value="8" required aria-label="Reps"><input class="exercise-weight" type="number" min="0" max="2000" step="0.1" value="0" required aria-label="Weight in kilograms"><button class="remove-btn" type="button" aria-label="Remove exercise">×</button></div></template>
+</body></html>
+
